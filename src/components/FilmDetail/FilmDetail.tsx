@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC, useState, useEffect } from "react";
 import { BsFillPlayFill } from "react-icons/bs";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { LazyLoadImage } from "react-lazy-load-image-component";
@@ -24,17 +24,51 @@ const FilmDetail: FC<FilmInfo> = ({ similar, videos, detail, ...others }) => {
   const [isSidebarActive, setIsSidebarActive] = useState(false);
   const [userRating, setUserRating] = useState(0);
 
+  // Fetch existing rating when component loads
+  useEffect(() => {
+    const fetchRating = async () => {
+      if (!currentUser || !detail?.id) return;
+
+      // Reset rating to 0 first when movie changes
+      setUserRating(0);
+
+      try {
+        const response = await axios.get(`/movie/${detail.id}/rating`);
+        if (response.data.rating !== null) {
+          setUserRating(response.data.rating);
+        } else {
+          setUserRating(0); // Explicitly set to 0 if no rating exists
+        }
+      } catch (e) {
+        console.error("Error fetching rating:", e);
+        setUserRating(0); // Reset on error too
+      }
+    };
+
+    fetchRating();
+  }, [currentUser, detail?.id]);
+
   const rateMovie = async (rating: number) => {
     if (!currentUser) {
       toast.error("Please sign in to rate");
       return;
     }
+
     try {
-      await axios.post(`/movie/${detail?.id}/rate`, { rating });
-      setUserRating(rating);
-      toast.success("Rating saved!");
+      // Toggle behavior: if clicking the same rating, remove it
+      if (userRating === rating) {
+        // Remove rating
+        await axios.delete(`/movie/${detail?.id}/rate`);
+        setUserRating(0);
+        toast.info("Rating removed");
+      } else {
+        // Add/update rating
+        await axios.post(`/movie/${detail?.id}/rate`, { rating });
+        setUserRating(rating);
+        toast.success(rating >= 8 ? "Liked!" : "Disliked");
+      }
     } catch (e) {
-      toast.error("Error saving rating");
+      toast.error("Error updating rating");
     }
   };
 

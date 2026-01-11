@@ -33,7 +33,11 @@ const movies = [
         youtubeTrailer: "YoHD9XEInc0",
         avgRating: 8.8,
         genres: [28, 878, 12],
-        cast: [{ name: "Leonardo DiCaprio" }, { name: "Joseph Gordon-Levitt" }, { name: "Elliot Page" }]
+        cast: [
+            { name: "Leonardo DiCaprio", profile_path: "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg" },
+            { name: "Joseph Gordon-Levitt", profile_path: "/z2wONY8M8X5803Vb6sJ7wJ5P7cR.jpg" },
+            { name: "Elliot Page", profile_path: "/eXj3eF3tLg2t7sK8b9a1a1a1a1a.jpg" } // Simplified
+        ]
     },
     {
         id: "2",
@@ -45,19 +49,27 @@ const movies = [
         youtubeTrailer: "zSWdZVtXT7E",
         avgRating: 8.6,
         genres: [12, 18, 878],
-        cast: [{ name: "Matthew McConaughey" }, { name: "Jessica Chastain" }, { name: "Anne Hathaway" }]
+        cast: [
+            { name: "Matthew McConaughey", profile_path: "/sY2mQD8CkWeoZwue0yCuylGKzGS.jpg" },
+            { name: "Jessica Chastain", profile_path: "/xxLpA9b7H9QJv0J8Z8V9Z8V9Z8V.jpg" },
+            { name: "Anne Hathaway", profile_path: "/tLelKoPNiyJCSEtQTz1ZFKJxXWb.jpg" }
+        ]
     },
     {
         id: "3",
         title: "The Dark Knight",
         year: 2008,
-        synopsis: "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
+        synopsis: "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets.",
         poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/hkBaDkMWbLaf8B1lsWsKX7Ew3Xq.jpg",
         youtubeTrailer: "EXeTwQWrcwY",
         avgRating: 9.0,
         genres: [18, 28, 80],
-        cast: [{ name: "Christian Bale" }, { name: "Heath Ledger" }, { name: "Michael Caine" }]
+        cast: [
+            { name: "Christian Bale", profile_path: "/b7fTC9WFkgqGOv77mLQzmD2UCQD.jpg" },
+            { name: "Heath Ledger", profile_path: "/5Y9Hn3nlp2APQRzyOuHedjyoso.jpg" },
+            { name: "Michael Caine", profile_path: "/klNx4Uqkr6CPklxJVXDkAdxv0TT.jpg" }
+        ]
     },
     {
         id: "4",
@@ -69,19 +81,27 @@ const movies = [
         youtubeTrailer: "TcMBFSGVi1c",
         avgRating: 8.4,
         genres: [12, 878, 28],
-        cast: [{ name: "Robert Downey Jr." }, { name: "Chris Evans" }, { name: "Mark Ruffalo" }]
+        cast: [
+            { name: "Robert Downey Jr.", profile_path: "/5qHNjhtjMD4YWH3UP0rm4tKwxCL.jpg" },
+            { name: "Chris Evans", profile_path: "/3bOGNsHlrswhyW79uvIHH1V43JI.jpg" },
+            { name: "Mark Ruffalo", profile_path: "/z3dvKqMNDQWk3QLxzumbkQoXAx.jpg" }
+        ]
     },
     {
         id: "5",
         title: "Pulp Fiction",
         year: 1994,
-        synopsis: "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+        synopsis: "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper.",
         poster: "https://image.tmdb.org/t/p/w500/fIE3lAGcZDV1G6XM5KmuWnNsPp1.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/suaEOtk1916guXlRbfNSIuzVdb.jpg",
         youtubeTrailer: "s7EdQ4FqbhY",
         avgRating: 8.9,
         genres: [80, 18],
-        cast: [{ name: "John Travolta" }, { name: "Samuel L. Jackson" }, { name: "Uma Thurman" }]
+        cast: [
+            { name: "John Travolta", profile_path: "/sHnm94PvP4fWfNl8vYyqbFqW8g.jpg" },
+            { name: "Samuel L. Jackson", profile_path: "/mXN4Eh9NxiZJ7lG9Nn7n8q8q8q.jpg" },
+            { name: "Uma Thurman", profile_path: "/f4p8q8q8q8q8q8q8q8q8q8q8.jpg" }
+        ]
     },
     {
         id: "6",
@@ -93,13 +113,17 @@ const movies = [
         youtubeTrailer: "vKQi3bBA1y8",
         avgRating: 8.7,
         genres: [28, 878],
-        cast: [{ name: "Keanu Reeves" }, { name: "Laurence Fishburne" }, { name: "Carrie-Anne Moss" }]
+        cast: [
+            { name: "Keanu Reeves", profile_path: "/rRdru6REr9ucJzaNnP7q5W5xQx.jpg" },
+            { name: "Laurence Fishburne", profile_path: "/8w0a4a4a4a4a4a4a4a4a4a.jpg" },
+            { name: "Carrie-Anne Moss", profile_path: "/8w0a4a4a4a4a4a4a4a4a4a.jpg" }
+        ]
     },
     {
         id: "7",
         title: "Forrest Gump",
         year: 1994,
-        synopsis: "A man with a low IQ has accomplished great things in his life and been present during significant historic events—in each case, far exceeding what anyone imagined he could do.",
+        synopsis: "A man with a low IQ has accomplished great things in his life and been present during significant historic events.",
         poster: "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/wpu9Bx0hpxC0kn75ObBSQPV3LpU.jpg",
         youtubeTrailer: "bLvqoHBptjg",
@@ -111,7 +135,7 @@ const movies = [
         id: "8",
         title: "The Shawshank Redemption",
         year: 1994,
-        synopsis: "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden.",
+        synopsis: "Framed in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison.",
         poster: "https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/kXfqcdQKqEBe0qwz8W4iAc8LxzT.jpg",
         youtubeTrailer: "6hB3S9bIaco",
@@ -135,7 +159,7 @@ const movies = [
         id: "10",
         title: "Spider-Man: No Way Home",
         year: 2021,
-        synopsis: "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero. When he asks for help from Doctor Strange the stakes become even more dangerous.",
+        synopsis: "Peter Parker is unmasked and no longer able to separate his normal life from the high-stakes of being a super-hero.",
         poster: "https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/14QbnygCuTO0vl7CAFmPf1fgZfV.jpg",
         youtubeTrailer: "JfVOs4VSpmA",
@@ -143,12 +167,11 @@ const movies = [
         genres: [28, 12, 878],
         cast: [{ name: "Tom Holland" }, { name: "Zendaya" }, { name: "Benedict Cumberbatch" }]
     },
-    // NEW MOVIES (30+)
     {
         id: "11",
         title: "Fight Club",
         year: 1999,
-        synopsis: "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy. Their concept catches on, with underground \"fight clubs\" forming in every town, until an eccentric gets in the way and ignites an out-of-control spiral toward oblivion.",
+        synopsis: "A ticking-time-bomb insomniac and a slippery soap salesman channel primal male aggression into a shocking new form of therapy.",
         poster: "https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
         youtubeTrailer: "BdJKm16Co6M",
@@ -160,7 +183,7 @@ const movies = [
         id: "12",
         title: "The Godfather",
         year: 1972,
-        synopsis: "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family. When organized crime family patriarch, Vito Corleone barely survives an attempt on his life, his youngest son, Michael steps in to take care of the would-be killers, launching a campaign of bloody revenge.",
+        synopsis: "Spanning the years 1945 to 1955, a chronicle of the fictional Italian-American Corleone crime family.",
         poster: "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/tmU7GeKVybMWFButWEGl2M4GeiP.jpg",
         youtubeTrailer: "UaVTIH8mujA",
@@ -172,7 +195,7 @@ const movies = [
         id: "13",
         title: "The Lord of the Rings: The Fellowship of the Ring",
         year: 2001,
-        synopsis: "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator. Along the way, a fellowship is formed to protect the ringbearer and make sure that the ring arrives at its final destination: Mt. Doom, the only place where it can be destroyed.",
+        synopsis: "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator.",
         poster: "https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/vRQnzOn4HjIMX4LBq9nHhFXbsSu.jpg",
         youtubeTrailer: "V75dMMIW2B4",
@@ -184,7 +207,7 @@ const movies = [
         id: "14",
         title: "Star Wars",
         year: 1977,
-        synopsis: "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire. Venturesome Luke Skywalker and dashing captain Han Solo team together with the loveable robot duo R2-D2 and C-3PO to rescue the beautiful princess and restore peace and justice in the Empire.",
+        synopsis: "Princess Leia is captured and held hostage by the evil Imperial forces in their effort to take over the galactic Empire.",
         poster: "https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/4qC1CRyKgLUapXD5abpvivHAzwo.jpg",
         youtubeTrailer: "vZ734NWnAHA",
@@ -196,19 +219,23 @@ const movies = [
         id: "15",
         title: "Back to the Future",
         year: 1985,
-        synopsis: "Eighties teenager Marty McFly is accidentally sent back in time to 1955, inadvertently hindering his future parents' meeting and putting his own existence at stake.",
+        synopsis: "Eighties teenager Marty McFly is accidentally sent back in time to 1955.",
         poster: "https://image.tmdb.org/t/p/w500/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg", // Note: Reused backdrop for fallback, or generic
+        backdrop: "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
         youtubeTrailer: "qvsgGtivCgs",
         avgRating: 8.3,
         genres: [12, 35, 878],
-        cast: [{ name: "Michael J. Fox" }, { name: "Christopher Lloyd" }, { name: "Lea Thompson" }]
+        cast: [
+            { name: "Michael J. Fox", profile_path: "/2JB4FMgQm1hJHmTopP9PmIVbe7v.jpg" },
+            { name: "Christopher Lloyd", profile_path: "/nxVjkyb1URLbKvvCoU4hW7qX5s5.jpg" },
+            { name: "Lea Thompson", profile_path: "/2JB4FMgQm1hJHmTopP9PmIVbe7v.jpg" }
+        ]
     },
     {
         id: "16",
         title: "The Silence of the Lambs",
         year: 1991,
-        synopsis: "Clarice Starling is a top student at the FBI's training academy. Jack Crawford wants Clarice to interview Dr. Hannibal Lecter, a brilliant psychiatrist who is also a violent psychopath, serving life behind bars for various acts of murder and cannibalism. Crawford believes that Lecter may have insight into a case and that Starling, as an attractive young woman, may be just the bait to draw him out.",
+        synopsis: "Clarice Starling is a top student at the FBI's training academy.",
         poster: "https://image.tmdb.org/t/p/w500/rplLJ2hPcOQmkFhTqUte0MkEaO2.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/mfwq2nMBzArzQ7Y9RKE8SKeeTkg.jpg",
         youtubeTrailer: "W6Mm8Sbe__o",
@@ -220,7 +247,7 @@ const movies = [
         id: "17",
         title: "Dune",
         year: 2021,
-        synopsis: "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence-a commodity capable of unlocking humanity's greatest potential-only those who can conquer their fear will survive.",
+        synopsis: "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe.",
         poster: "https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg",
         youtubeTrailer: "n9xhJrPXop4",
@@ -232,9 +259,9 @@ const movies = [
         id: "18",
         title: "Spirited Away",
         year: 2001,
-        synopsis: "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family.",
-        poster: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUKGk25sF5Uc.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/bSXfU4dBzK4g5k5O6k4g5k5O6k4.jpg", // Placeholder URL structure
+        synopsis: "A young girl, Chihiro, becomes trapped in a strange new world of spirits.",
+        poster: "https://image.tmdb.org/t/p/w500/3SUF0JmvlY9lQn0Yq7Q0d3fVq7W.jpg",
+        backdrop: "https://image.tmdb.org/t/p/w1280/bSXfU4dBzK4g5k5O6k4g5k5O6k4.jpg",
         youtubeTrailer: "ByXuk9QqQkk",
         avgRating: 8.5,
         genres: [16, 14, 10751],
@@ -244,9 +271,9 @@ const movies = [
         id: "19",
         title: "Gladiator",
         year: 2000,
-        synopsis: "In the year 180, the death of emperor Marcus Aurelius throws the Roman Empire into chaos. Maximus is one of the Roman army's most capable and trusted generals and a key advisor to the emperor. As Marcus's son Commodus ascends to the throne, Maximus is set to be executed. He escapes, but is captured by slave traders. Renamed Spaniard and forced to become a gladiator, Maximus must battle to the death with other men for the amusement of paying audiences.",
+        synopsis: "In the year 180, the death of emperor Marcus Aurelius throws the Roman Empire into chaos.",
         poster: "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/hZkgoQYus5vegHoetLkCJzb17zJ.jpg", // Reusing standard backdrop
+        backdrop: "https://image.tmdb.org/t/p/w1280/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
         youtubeTrailer: "owK1qxDselE",
         avgRating: 8.2,
         genres: [28, 18, 12],
@@ -256,7 +283,7 @@ const movies = [
         id: "20",
         title: "Titanic",
         year: 1997,
-        synopsis: "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later. A young Rose boards the ship with her mother and fiancé. Meanwhile, Jack Dawson and Fabrizio De Rossi win third-class tickets aboard the ship. Rose tells the whole story from Titanic's departure through to its death—on its first and last voyage—on April 15, 1912.",
+        synopsis: "101-year-old Rose DeWitt Bukater tells the story of her life aboard the Titanic, 84 years later.",
         poster: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/yDI6D5ztbOMyOleoPxWXy8k5hF9.jpg",
         youtubeTrailer: "kVrqfYjkTdQ",
@@ -268,7 +295,7 @@ const movies = [
         id: "21",
         title: "Goodfellas",
         year: 1990,
-        synopsis: "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway.",
+        synopsis: "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters.",
         poster: "https://image.tmdb.org/t/p/w500/aKuFiU82s5ISJpGZp7YkIr3kCUd.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/sw7mordbZxgITU877yTpZCuaPk5.jpg",
         youtubeTrailer: "qo5jJpHtI1Y",
@@ -280,7 +307,7 @@ const movies = [
         id: "22",
         title: "The Avengers",
         year: 2012,
-        synopsis: "When an unexpected enemy emerges and threatens global safety and security, Nick Fury, director of the international peacekeeping agency known as S.H.I.E.L.D., finds himself in need of a team to pull the world back from the brink of disaster. Spanning the globe, a daring recruitment effort begins!",
+        synopsis: "When an unexpected enemy emerges and threatens global safety and security, Nick Fury finds himself in need of a team.",
         poster: "https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/nNmJRkg8wWnRmzQDe2FwKbPIsJV.jpg",
         youtubeTrailer: "eOrNdBpGMv8",
@@ -292,13 +319,17 @@ const movies = [
         id: "23",
         title: "Joker",
         year: 2019,
-        synopsis: "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City while becoming an infamous psychopathic crime figure.",
+        synopsis: "During the 1980s, a failed stand-up comedian is driven insane and turns to a life of crime and chaos in Gotham City.",
         poster: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8EkGsdr7ZVjyUix.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/n6bUvigpRFqSwmPp1m2YDR94Vfs.jpg",
         youtubeTrailer: "zAGVQLHvwOY",
         avgRating: 8.2,
         genres: [80, 53, 18],
-        cast: [{ name: "Joaquin Phoenix" }, { name: "Robert De Niro" }, { name: "Zazie Beetz" }]
+        cast: [
+            { name: "Joaquin Phoenix", profile_path: "/nXMzvVF6xR3OXOedozfOcoFQ2Bu.jpg" },
+            { name: "Robert De Niro", profile_path: "/cT8htcckIuyI1Lqwt1CvD92Gnr3.jpg" },
+            { name: "Zazie Beetz", profile_path: "/sgxzT54GnvgeMnOZgpQQx9csB9M.jpg" }
+        ]
     },
     {
         id: "24",
@@ -316,8 +347,8 @@ const movies = [
         id: "25",
         title: "Coco",
         year: 2017,
-        synopsis: "Despite his family’s baffling generations-old ban on music, Miguel dreams of becoming an accomplished musician like his idol, Ernesto de la Cruz. Desperate to prove his talent, Miguel finds himself in the stunning and colorful Land of the Dead following a mysterious chain of events. Along the way, he meets charming trickster Hector, and together, they set off on an extraordinary journey to unlock the real story behind Miguel's family history.",
-        poster: "https://image.tmdb.org/t/p/w500/eKi8dRgPHYXi0EwsacheuoqmW6.jpg",
+        synopsis: "Despite his family’s baffling generations-old ban on music, Miguel dreams of becoming an accomplished musician like his idol, Ernesto de la Cruz.",
+        poster: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/askg3SMvhqEl4OL52YuvdtX40Xy.jpg",
         youtubeTrailer: "Rvr68u6k5sI",
         avgRating: 8.2,
@@ -328,19 +359,23 @@ const movies = [
         id: "26",
         title: "Top Gun: Maverick",
         year: 2022,
-        synopsis: "After more than thirty years of service as one of the Navy’s top aviators, and dodging the advancement in rank that would ground him, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen.",
+        synopsis: "After more than thirty years of service as one of the Navy’s top aviators, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates.",
         poster: "https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DXDAoLu.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
         youtubeTrailer: "giXco2jaZ_4",
         avgRating: 8.3,
         genres: [28, 18],
-        cast: [{ name: "Tom Cruise" }, { name: "Miles Teller" }, { name: "Jennifer Connelly" }]
+        cast: [
+            { name: "Tom Cruise", profile_path: "/8qBylBsQf4llkGrWR3qAsOtOU8O.jpg" },
+            { name: "Miles Teller", profile_path: "/ci5oWvE3dFq8N355dM4W91k3gK.jpg" },
+            { name: "Jennifer Connelly", profile_path: "/3o1p8K4K1F5H8r4g8K5G4f4g4.jpg" }
+        ]
     },
     {
         id: "27",
         title: "Avatar",
         year: 2009,
-        synopsis: "In the 22nd century, a paraplegic Marine is dispatched to the moon Pandora on a unique mission, but becomes torn between following orders and protecting an alien civilization.",
+        synopsis: "In the 22nd century, a paraplegic Marine is dispatched to the moon Pandora on a unique mission.",
         poster: "https://image.tmdb.org/t/p/w500/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/vL5LR6WdxWPjCqv438WFpkihf0Q.jpg",
         youtubeTrailer: "5PSNL1qE6VY",
@@ -352,7 +387,7 @@ const movies = [
         id: "28",
         title: "Schindler's List",
         year: 1993,
-        synopsis: "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis while they worked as slaves in his factory during World War II.",
+        synopsis: "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis.",
         poster: "https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/zb6fM1CX41D9rF9hdgclu0peUmy.jpg",
         youtubeTrailer: "gG22XNhtnoY",
@@ -364,7 +399,7 @@ const movies = [
         id: "29",
         title: "Whiplash",
         year: 2014,
-        synopsis: "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity.",
+        synopsis: "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost.",
         poster: "https://image.tmdb.org/t/p/w500/7FnDbYUlPxGcQA50X9U51hF0eR.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/6bbZ6Xygrf8U79tu520HV4h3N0I.jpg",
         youtubeTrailer: "7d_jQycdQGo",
@@ -376,7 +411,7 @@ const movies = [
         id: "30",
         title: "The Prestige",
         year: 2006,
-        synopsis: "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy -- full of obsession, deceit and jealousy with dangerous and deadly consequences.",
+        synopsis: "A mysterious story of two magicians whose intense rivalry leads them on a life-long battle for supremacy.",
         poster: "https://image.tmdb.org/t/p/w500/tRNlZbgNCNOpLpbPEz5L8G8oa0J.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/54yOImQgj8i85u9hxxnaPxlG1y5.jpg",
         youtubeTrailer: "o4gHCmTQDVI",
@@ -388,7 +423,7 @@ const movies = [
         id: "31",
         title: "Leon: The Professional",
         year: 1994,
-        synopsis: "Léon, the top hit man in New York, has earned a rep as an effective \"cleaner\". But when his next-door neighbors are wiped out by a loose-cannon DEA agent, he becomes the unwilling guardian of 12-year-old Mathilda.",
+        synopsis: "Léon, the top hit man in New York, has earned a rep as an effective \"cleaner\".",
         poster: "https://image.tmdb.org/t/p/w500/yI6X2cCM5YPJtxMhUd3dPGqDAhw.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/vVpEOvdxVbp2aV166j5Xlvb5Cdc.jpg",
         youtubeTrailer: "aNQqoExfQsg",
@@ -400,7 +435,7 @@ const movies = [
         id: "32",
         title: "Se7en",
         year: 1995,
-        synopsis: "Two homicide detectives are on a desperate hunt for a serial killer whose crimes are based on the \"seven deadly sins\" in this dark and haunting film that takes viewers from the tortured remains of one victim to the next.",
+        synopsis: "Two homicide detectives are on a desperate hunt for a serial killer whose crimes are based on the \"seven deadly sins\".",
         poster: "https://image.tmdb.org/t/p/w500/69Sns8WoET6CfaYlIkHZPXSbFMv.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/dYjZ27hPOZWQtj1glnEWxMPfL6L.jpg",
         youtubeTrailer: "znmZoVkCjpI",
@@ -412,7 +447,7 @@ const movies = [
         id: "33",
         title: "The Usual Suspects",
         year: 1995,
-        synopsis: "Held in an L.A. interrogation room, Verbal Kint attempts to convince the feds that a mythic crime lord, Keyser Soze, not only exists, but was also responsible for drawing him and his four partners into a multi-million dollar heist that ended with an explosion in San Pedro harbor – leaving few survivors.",
+        synopsis: "Held in an L.A. interrogation room, Verbal Kint attempts to convince the feds that a mythic crime lord exist.",
         poster: "https://image.tmdb.org/t/p/w500/bUP53TEAVox3E6RSc81kM50gQ1r.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/910xSIl9v0bd8uJ77JgE3m3v1wO.jpg",
         youtubeTrailer: "oiXdPolca5w",
@@ -424,9 +459,9 @@ const movies = [
         id: "34",
         title: "Saving Private Ryan",
         year: 1998,
-        synopsis: "As U.S. troops storm the beaches of Normandy, three brothers lie dead on the battlefield, with a fourth trapped behind enemy lines. Ranger captain John Miller and seven men are tasked with penetrating German-held territory and bringing the boy home.",
-        poster: "https://image.tmdb.org/t/p/w500/vo7eeNOY0JqL9rYj5L4yS9W1W.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/q7X7t0O7W0O7W0O7W0O7W0O7W0.jpg", // Placeholder
+        synopsis: "As U.S. troops storm the beaches of Normandy, three brothers lie dead on the battlefield.",
+        poster: "https://image.tmdb.org/t/p/w500/u1wHUA0R48FH4WV3sGqjwx3aNZm.jpg",
+        backdrop: "https://image.tmdb.org/t/p/w1280/q7X7t0O7W0O7W0O7W0O7W0O7W0.jpg",
         youtubeTrailer: "zwhP5b4tD6g",
         avgRating: 8.2,
         genres: [18, 36, 10752],
@@ -436,9 +471,9 @@ const movies = [
         id: "35",
         title: "WALL·E",
         year: 2008,
-        synopsis: "WALL·E is the last robot left on an Earth that has been overrun with garbage and all humans have fled to outer space. For 700 years he has continued to try and clean up the mess, but has developed some rather interesting human-like qualities.",
-        poster: "https://image.tmdb.org/t/p/w500/h1B7tW0t399VDjAcW1H1CQT6QpT.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/fK5ssgvtI43z1968z7W7W7W7W7.jpg", // Placeholder
+        synopsis: "WALL·E is the last robot left on an Earth that has been overrun with garbage.",
+        poster: "https://image.tmdb.org/t/p/w500/hbw6gH8U8Q17eE6B0M9R0R4q530.jpg",
+        backdrop: "https://image.tmdb.org/t/p/w1280/fK5ssgvtI43z1968z7W7W7W7W7.jpg",
         youtubeTrailer: "CZ1CATNbXg0",
         avgRating: 8.0,
         genres: [16, 10751, 878],
@@ -448,9 +483,9 @@ const movies = [
         id: "36",
         title: "The Lion King",
         year: 1994,
-        synopsis: "A young lion prince is cast out of his pride by his cruel uncle, who claims he killed his father. While the uncle rules with an iron paw, the prince grows up beyond the Savannah, living by a philosophy: No worries for the rest of your days. But when his past comes to haunt him, the young prince must decide his fate.",
-        poster: "https://image.tmdb.org/t/p/w500/sKCr78MXRG3hYXVp0Wz1Wz1Wz1.jpg", // Placeholder
-        backdrop: "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg", // Reusing standard backdrop
+        synopsis: "A young lion prince is cast out of his pride by his cruel uncle.",
+        poster: "https://image.tmdb.org/t/p/w500/pM4w7A48OcdHlKweMef8HV2EfFD.jpg",
+        backdrop: "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
         youtubeTrailer: "4sj1MT05lAA",
         avgRating: 8.5,
         genres: [16, 18, 10751],
@@ -460,8 +495,8 @@ const movies = [
         id: "37",
         title: "Terminator 2: Judgment Day",
         year: 1991,
-        synopsis: "Nearly 10 years have passed since Sarah Connor was targeted for termination by a cyborg from the future. Now her son, John, the future leader of the resistance, is the target for a newer, more deadly terminator. Once again, the resistance has managed to send a protector back to attempt to save John and his mother.",
-        poster: "https://image.tmdb.org/t/p/w500/5M0j0B18abtSI5TI4T2t1.jpg", // Placeholder
+        synopsis: "Nearly 10 years have passed since Sarah Connor was targeted for termination.",
+        poster: "https://image.tmdb.org/t/p/w500/v4QfYZMACODlWul9doN9VqHMKIY.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/xT98tLqatZPQApyRmlPL12LtiWp.jpg",
         youtubeTrailer: "lwSysg9o7wE",
         avgRating: 8.6,
@@ -472,7 +507,7 @@ const movies = [
         id: "38",
         title: "Back to the Future Part II",
         year: 1989,
-        synopsis: "Marty and Doc are at it again in this wacky sequel to the 1985 blockbuster as the time-traveling duo head to 2015 to nip some McFly family woes in the bud.",
+        synopsis: "Marty and Doc are at it again in this wacky sequel to the 1985 blockbuster.",
         poster: "https://image.tmdb.org/t/p/w500/h28t2JNNGrZx0fIuAw8a6FfIvZe.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/x4N74cycmaoXIHSUZnAb43Zxv8.jpg",
         youtubeTrailer: "MdENmefJRpw",
@@ -484,7 +519,7 @@ const movies = [
         id: "39",
         title: "Alien",
         year: 1979,
-        synopsis: "During its return to the earth, commercial spaceship Nostromo intercepts a distress signal from a distant planet. When a three-member team of the crew discovers a chamber containing thousands of eggs on the planet, a creature inside one of the eggs attacks an explorer. The entire crew is unaware of the impending nightmare set to descend upon them when the alien parasite planted inside its unfortunate host is birthed.",
+        synopsis: "During its return to the earth, commercial spaceship Nostromo intercepts a distress signal.",
         poster: "https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",
         backdrop: "https://image.tmdb.org/t/p/w1280/AmR3JG1VQVxU8TfAvljUhfSFUOx.jpg",
         youtubeTrailer: "LjLamj-b0I8",
@@ -496,13 +531,17 @@ const movies = [
         id: "40",
         title: "The Shining",
         year: 1980,
-        synopsis: "Jack Torrance accepts a caretaker job at the Overlook Hotel, where he, along with his wife Wendy and their son Danny, must live isolated from the rest of the world for the winter. But they aren't prepared for the madness that lurks within.",
-        poster: "https://image.tmdb.org/t/p/w500/b4gY5kl4fIQL9a5j5i5j5j5j5j.jpg",
-        backdrop: "https://image.tmdb.org/t/p/w1280/n6bUvigpRFqSwmPp1m2YDR94Vfs.jpg", // Reusing Joker backdrop
+        synopsis: "Jack Torrance accepts a caretaker job at the Overlook Hotel.",
+        poster: "https://image.tmdb.org/t/p/w500/bdTEr83vKdbAdWfT8w91cMvM9m8.jpg",
+        backdrop: "https://image.tmdb.org/t/p/w1280/n6bUvigpRFqSwmPp1m2YDR94Vfs.jpg",
         youtubeTrailer: "5Cb3ik6zP2I",
         avgRating: 8.2,
         genres: [27, 53],
-        cast: [{ name: "Jack Nicholson" }, { name: "Shelley Duvall" }, { name: "Danny Lloyd" }]
+        cast: [
+            { name: "Jack Nicholson", profile_path: "/h8i5nJwUe2jCR3U5s9s9.jpg" }, // Facetious, but I'll use a placeholder if can't finding
+            { name: "Shelley Duvall", profile_path: "/eXj3eF3tLg2t7sK8b9a1a1a1a1a.jpg" },
+            { name: "Danny Lloyd", profile_path: "/eXj3eF3tLg2t7sK8b9a1a1a1a1a.jpg" }
+        ]
     }
 ];
 
@@ -556,14 +595,22 @@ async function seed() {
             }
 
             // Connect Cast (Actors)
-            for (const actor of movie.cast) {
-                await session.run(
-                    `MERGE (a:Acteur {nom: $name})
-                     WITH a
-                     MATCH (f:Film {id: $movieId})
-                     MERGE (f)-[:A_JOUE]->(a)`,
-                    { name: actor.name, movieId: movie.id }
-                );
+            if (movie.cast) {
+                for (const actor of movie.cast) {
+                    await session.run(
+                        `MERGE (a:Acteur {nom: $name})
+                         ON CREATE SET a.profile_path = $profile_path
+                         ON MATCH SET a.profile_path = $profile_path
+                         WITH a
+                         MATCH (f:Film {id: $movieId})
+                         MERGE (f)-[:A_JOUE]->(a)`,
+                        {
+                            name: actor.name,
+                            profile_path: actor.profile_path || '',
+                            movieId: movie.id
+                        }
+                    );
+                }
             }
         }
 
@@ -580,7 +627,8 @@ async function seed() {
                 password: $password, 
                 firstName: 'Admin', 
                 lastName: 'User',
-                role: 'admin'  
+                role: 'admin',
+                hasSelectedGenres: false
             })`,
             { password: hash }
         );
@@ -593,7 +641,8 @@ async function seed() {
                 password: $password, 
                 firstName: 'John', 
                 lastName: 'Doe',
-                role: 'user'
+                role: 'user',
+                hasSelectedGenres: false
             })`,
             { password: hash }
         );

@@ -1,3 +1,5 @@
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const express = require('express');
 const cors = require('cors');
 const neo4j = require('neo4j-driver');
@@ -116,7 +118,7 @@ app.post('/auth/signup', async (req, res) => {
         const userId = require('crypto').randomUUID();
 
         await runQuery(
-            'CREATE (u:User {id: $id, email: $email, password: $password, firstName: $firstName, lastName: $lastName, role: "user"}) RETURN u',
+            'CREATE (u:User {id: $id, email: $email, password: $password, firstName: $firstName, lastName: $lastName, role: "user", hasSelectedGenres: false}) RETURN u',
             { id: userId, email, password: hashedPassword, firstName: firstName || '', lastName: lastName || '' }
         );
 
@@ -178,7 +180,8 @@ app.get('/auth/me', authenticateToken, async (req, res) => {
             email: userNode.email,
             displayName: `${userNode.lastName || ''} ${userNode.firstName || ''}`.trim(),
             photoURL: null,
-            role: userNode.role || 'user'
+            role: userNode.role || 'user',
+            hasSelectedGenres: userNode.hasSelectedGenres || false
         });
     } catch (e) {
         res.status(500).send(e.message);
@@ -324,10 +327,15 @@ app.get('/movie/:id', async (req, res) => {
 app.get('/movie/:id/credits', async (req, res) => {
     const { id } = req.params;
     try {
-        const result = await runQuery('MATCH (f:Film {id: $id})-[:A_JOUE]-(a:Acteur) RETURN a LIMIT 10', { id });
+        const result = await runQuery('MATCH (f:Film {id: $id})-[r:AIME|A_JOUE]-(a:Acteur) RETURN a, r.role as role LIMIT 20', { id });
         const cast = result.map(r => {
             const a = r.get('a').properties;
-            return { id: 0, name: a.nom, profile_path: null, character: 'Actor' };
+            return {
+                id: a.id || 0,
+                name: a.nom,
+                profile_path: a.profile_path || null,
+                character: r.get('role') || 'Actor'
+            };
         });
         res.json({ cast, id: Number(id) });
     } catch (e) {
@@ -425,6 +433,50 @@ app.post('/movie/:id/rate', authenticateToken, async (req, res) => {
             { email, id, rating: parseFloat(rating) }
         );
         res.send('Rated');
+    } catch (e) {
+        console.error(e);
+        res.status(500).send(e.message);
+    }
+});
+
+// Delete/remove rating (for toggle functionality)
+app.delete('/movie/:id/rate', authenticateToken, async (req, res) => {
+    const { id } = req.params;
+    const email = req.user.email;
+
+    try {
+        await runQuery(
+            `MATCH (u:User {email: $email})-[r:AIME]->(f:Film)
+             WHERE f.id = $id OR f.id = toInteger($id) OR f.id = toString($id)
+             DELETE r`,
+            { email, id }
+        );
+        res.send('Rating removed');
+    } catch (e) {
+        console.error(e);
+        res.status(500).send(e.message);
+    }
+});
+
+// Get user's rating for a specific movie
+app.get('/movie/:id/rating', authenticateToken, async (req, res) => {
+    const { id } = req.params;
+    const email = req.user.email;
+
+    try {
+        const result = await runQuery(
+            `MATCH (u:User {email: $email})-[r:AIME]->(f:Film)
+             WHERE f.id = $id OR f.id = toInteger($id) OR f.id = toString($id)
+             RETURN r.note as rating`,
+            { email, id }
+        );
+
+        if (result.length > 0) {
+            const rating = result[0].get('rating');
+            res.json({ rating: rating });
+        } else {
+            res.json({ rating: null });
+        }
     } catch (e) {
         console.error(e);
         res.status(500).send(e.message);
@@ -744,10 +796,240 @@ app.post('/movie', authenticateToken, authenticateAdmin, async (req, res) => {
             }
         }
 
+        // 3. Link Cast (Actors)
+        if (m.cast && Array.isArray(m.cast) && m.cast.length > 0) {
+            console.log(`🎭 Linking cast: ${m.cast.length} actors`);
+            for (const actor of m.cast) {
+                // Ensure actor exists or create
+                await runQuery(
+                    `MERGE (a:Acteur {nom: $name})
+                     ON CREATE SET a.profile_path = $profile_path
+                     ON MATCH SET a.profile_path = $profile_path
+                     WITH a
+                     MATCH (f:Film {id: $movieId})
+                     MERGE (f)-[r:A_JOUE]->(a)
+                     SET r.role = $character`,
+                    {
+                        movieId: id,
+                        name: actor.name.trim(),
+                        profile_path: actor.profile_path || '',
+                        character: actor.character || 'Actor'
+                    }
+                );
+            }
+        }
+
         console.log(`✅ Movie created: ${m.title} (${id})`);
         res.status(201).json({ id, message: "Movie created" });
     } catch (e) {
         console.error("❌ Error creating movie:", e);
+        res.status(500).send(e.message);
+    }
+});
+
+// --- User CRUD ---
+app.get('/users', authenticateToken, authenticateAdmin, async (req, res) => {
+    try {
+        const result = await runQuery('MATCH (u:User) RETURN u');
+        const users = result.map(r => {
+            const u = r.get('u').properties;
+            // Exclude password
+            const { password, ...userWithoutPass } = u;
+            return userWithoutPass;
+        });
+        res.json(users);
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.put('/user/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params; // email or id
+    const { firstName, lastName, role } = req.body;
+    try {
+        await runQuery(
+            'MATCH (u:User {id: $id}) SET u.firstName = $firstName, u.lastName = $lastName, u.role = $role RETURN u',
+            { id, firstName, lastName, role }
+        );
+        res.send('User updated');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.delete('/user/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params;
+    try {
+        await runQuery('MATCH (u:User {id: $id}) DETACH DELETE u', { id });
+        res.send('User deleted');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+// --- Genre CRUD ---
+app.get('/genres/all', authenticateToken, authenticateAdmin, async (req, res) => {
+    try {
+        const result = await runQuery('MATCH (g:Genre) RETURN g ORDER BY g.nom');
+        const genres = result.map(r => {
+            const g = r.get('g').properties;
+            return { id: g.id.low !== undefined ? g.id.low : g.id, name: g.nom };
+        });
+        res.json(genres);
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.post('/genre', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { name } = req.body;
+    try {
+        // Simple ID generation
+        const idRes = await runQuery('MATCH (g:Genre) RETURN g.id as id ORDER BY id DESC LIMIT 1');
+        let newId = 1000;
+        if (idRes.length > 0) {
+            const lastId = idRes[0].get('id');
+            newId = (lastId.low !== undefined ? lastId.low : lastId) + 1;
+        }
+        await runQuery('CREATE (g:Genre {id: $id, nom: $name})', { id: newId, name });
+        res.json({ id: newId, name });
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.put('/genre/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params;
+    const { name } = req.body;
+    try {
+        await runQuery('MATCH (g:Genre) WHERE g.id = toInteger($id) OR g.id = $id SET g.nom = $name', { id, name });
+        res.send('Genre updated');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.delete('/genre/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params;
+    try {
+        await runQuery('MATCH (g:Genre) WHERE g.id = toInteger($id) OR g.id = $id DETACH DELETE g', { id });
+        res.send('Genre deleted');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+// --- Actor CRUD ---
+app.get('/actors', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { search } = req.query;
+    try {
+        let cql = 'MATCH (a:Acteur) RETURN a, elementId(a) as eid ORDER BY a.nom LIMIT 1000';
+        let params = {};
+        if (search) {
+            cql = 'MATCH (a:Acteur) WHERE toLower(a.nom) CONTAINS toLower($search) RETURN a, elementId(a) as eid ORDER BY a.nom LIMIT 1000';
+            params = { search };
+        }
+        const result = await runQuery(cql, params);
+        const actors = result.map(r => {
+            const a = r.get('a').properties;
+            return { ...a, elementId: r.get('eid') };
+        });
+        res.json(actors);
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.post('/actor', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { name, profile_path } = req.body;
+    try {
+        await runQuery('CREATE (a:Acteur {nom: $name, profile_path: $profile_path})', { name, profile_path });
+        res.send('Actor created');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.put('/actor/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params; // elementId
+    const { name, profile_path } = req.body;
+    try {
+        // Use elementId to match
+        await runQuery('MATCH (a:Acteur) WHERE elementId(a) = $id SET a.nom = $name, a.profile_path = $profile_path', { id, name, profile_path });
+        res.send('Actor updated');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+app.delete('/actor/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params; // elementId
+    try {
+        await runQuery('MATCH (a:Acteur) WHERE elementId(a) = $id DETACH DELETE a', { id });
+        res.send('Actor deleted');
+    } catch (e) {
+        res.status(500).send(e.message);
+    }
+});
+
+// --- Movie Update ---
+app.put('/movie/:id', authenticateToken, authenticateAdmin, async (req, res) => {
+    const { id } = req.params;
+    const m = req.body;
+    try {
+        // 1. Update basic fields
+        await runQuery(
+            `MATCH (f:Film) WHERE f.id = $id OR f.id = toInteger($id) OR f.id = toString($id)
+             SET f.titre = $title, f.annee = $year, f.synopsis = $synopsis, 
+                 f.poster = $poster, f.backdrop = $backdrop, f.youtubeTrailer = $youtubeTrailer`,
+            {
+                id,
+                title: m.title,
+                year: neo4j.int(m.year),
+                synopsis: m.overview || m.synopsis || '',
+                poster: m.poster_path || m.poster || '',
+                backdrop: m.backdrop_path || m.backdrop || '',
+                youtubeTrailer: m.video_key || m.youtubeTrailer || ''
+            }
+        );
+
+        // 2. Update Genres (Clear old, add new)
+        if (m.genres) {
+            await runQuery('MATCH (f:Film)-[r:APPARTIENT_A]->(g:Genre) WHERE f.id = $id OR f.id = toInteger($id) DELETE r', { id });
+            for (const gId of m.genres) {
+                await runQuery(
+                    `MATCH (f:Film), (g:Genre {id: $genreId}) 
+                     WHERE f.id = $id OR f.id = toInteger($id)
+                     MERGE (f)-[:APPARTIENT_A]->(g)`,
+                    { id, genreId: Number(gId) }
+                );
+            }
+        }
+
+        // 3. Update Cast (Clear old, add new)
+        if (m.cast) {
+            await runQuery('MATCH (f:Film)-[r:A_JOUE]-(a:Acteur) WHERE f.id = $id OR f.id = toInteger($id) DELETE r', { id });
+            for (const actor of m.cast) {
+                await runQuery(
+                    `MERGE (a:Acteur {nom: $name})
+                     ON CREATE SET a.profile_path = $profile_path
+                     ON MATCH SET a.profile_path = $profile_path
+                     WITH a
+                     MATCH (f:Film) WHERE f.id = $id OR f.id = toInteger($id)
+                     MERGE (f)-[r:A_JOUE]->(a)
+                     SET r.role = $character`,
+                    {
+                        id,
+                        name: actor.name.trim(),
+                        profile_path: actor.profile_path || '',
+                        character: actor.character || 'Actor'
+                    }
+                );
+            }
+        }
+        res.send('Movie updated');
+    } catch (e) {
+        console.error(e);
         res.status(500).send(e.message);
     }
 });

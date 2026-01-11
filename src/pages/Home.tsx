@@ -15,7 +15,6 @@ import { useHomeData } from "../hooks/useHomeData";
 import { useAppSelector } from "../store/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { getRecommendations } from "../services/home";
-import GenreSelector from "../components/Onboarding/GenreSelector";
 
 const Home: FC = () => {
   const currentUser = useAppSelector((state) => state.auth.user);
@@ -56,12 +55,9 @@ const Home: FC = () => {
 
   const finalMovieData = dataMovie ? { ...dataMovie } : undefined;
   if (finalMovieData && recommendations && recommendations.length > 0) {
-    // Add Recommandations at the top or specific position?
-    // Object entries order matters if iterated. 
-    // JavaScript objects are not ordered, but browsers respect insertion order mostly.
-    // But MainHomeFilms filters "Trending".
-    // Let's just add it.
-    finalMovieData["Recommended for You"] = recommendations;
+    // Add recommendations based on movies you liked (rated >= 6)
+    // Shows movies with same genres as your liked movies
+    finalMovieData["You May Also Like"] = recommendations;
   }
 
   // Combined error handling for top-level data fetching
@@ -73,7 +69,6 @@ const Home: FC = () => {
 
   return (
     <>
-      <GenreSelector />
       <Title value="MoonRecs | Watch Films You Like" />
 
       <div className="flex md:hidden justify-between items-center px-5 my-5">
